@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-solar: #f59e0b;
+    --color-solar-light: #fbbf24;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: #f59e0b33;
+    color: #f59e0b;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-solar-500 hover:bg-solar-400
+           text-slate-950 font-semibold rounded-lg transition-all duration-200
+           hover:shadow-lg hover:shadow-solar-500/25 active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-slate-600
+           hover:border-solar-500 text-slate-300 hover:text-solar-400
+           rounded-lg transition-all duration-200;
+  }
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-white mb-4;
+  }
+  .section-sub {
+    @apply text-slate-400 text-lg max-w-2xl;
+  }
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden
+           hover:border-slate-700 transition-all duration-300;
+  }
+  .input-field {
+    @apply w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3
+           text-slate-100 placeholder-slate-500 focus:outline-none focus:border-solar-500
+           focus:ring-1 focus:ring-solar-500/50 transition-colors;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-solar-400 to-solar-600 bg-clip-text text-transparent;
+  }
+  .glow-solar {
+    box-shadow: 0 0 40px rgba(245, 158, 11, 0.15);
+  }
+}

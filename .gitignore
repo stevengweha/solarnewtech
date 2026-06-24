@@ -1,0 +1,11 @@
+# local env files
+.env*.local
+.env
+
+
+#next js
+.next/
+
+
+# dependencies
+/node_modules
