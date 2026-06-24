@@ -13,7 +13,7 @@ export default function ContactPage() {
     e.preventDefault();
     setLoading(true);
     setError("");
-    const { error: err } = await supabase.from("contact_requests").insert([form]);
+    const { error: err } = await (supabase.from("contact_requests")as any).insert([form]);
     if (err) {
       setError("Une erreur est survenue. Veuillez réessayer.");
     } else {

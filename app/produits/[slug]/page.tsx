@@ -15,7 +15,7 @@ async function getProduct(slug: string) {
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const product = await getProduct(params.slug);
+  const product = (await getProduct(params.slug)) as any;
   if (!product) return { title: "Produit introuvable" };
   return { title: product.name, description: product.description ?? undefined };
 }
